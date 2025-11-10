@@ -1,8 +1,17 @@
 package com.example.notepad.domain
 
-class AddNoteUseCase {
-    operator fun invoke(note: Note){
-        TODO()
+class AddNoteUseCase(
+    private val repository: NotesRepository
+) {
+
+    operator fun invoke(
+        title: String,
+        content: String
+    ){
+        repository.addNote(
+            title = title,
+            content = content
+        )
     }
 }
 

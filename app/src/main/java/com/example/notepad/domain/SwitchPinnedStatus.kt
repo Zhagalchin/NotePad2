@@ -1,7 +1,9 @@
 package com.example.notepad.domain
 
-class SwitchPinnedStatus {
+class SwitchPinnedStatus(
+    private val repository: NotesRepository
+) {
     operator fun invoke(noteId: Int){
-        TODO()
+        repository.switchPinnedStatus(noteId)
     }
 }

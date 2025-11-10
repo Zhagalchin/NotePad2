@@ -2,8 +2,9 @@ package com.example.notepad.domain
 
 import kotlinx.coroutines.flow.Flow
 
-class SearchNotesUseCase {
-    operator fun invoke(query: String): Flow<List<Note>>{
-        TODO()
-    }
+class SearchNotesUseCase(
+    private val repository: NotesRepository
+) {
+    operator fun invoke(query: String): Flow<List<Note>> = repository.searchNote(query)
+
 }
